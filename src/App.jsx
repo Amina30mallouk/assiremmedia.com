@@ -24,7 +24,7 @@ const App = () => {
         <About/>
         <Title subTitle='Our Services' title='What We Offer'/>
         <Programs/>
-        <Title subTitle='Portfolio' title='Our team'/>
+        <Title subTitle='WHY CHOOSE US' title='Your Growth, Our Expertise'/>
         <Testimonials/>
         <Title subTitle='Contact Us' title='Get in Touch'/>
         <Contact/>
