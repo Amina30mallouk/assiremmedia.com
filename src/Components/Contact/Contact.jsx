@@ -5,9 +5,7 @@ import mail_icon from '../../assets/mail-icon.png'
 import phone_icon from '../../assets/phone-icon.png'
 import insta_icon from '../../assets/insta-icon.png'
 import linkedin_icon from '../../assets/linkedin-icon.png'
-import location_icon from '../../assets/location-icon.png'
 import find_icon from '../../assets/find-icon.png'
-import white_arrow from '../../assets/white-arrow.png'
 
 const Contact = () => {
 
@@ -45,7 +43,7 @@ const Contact = () => {
         <p>Feel free to reach out through contact form or find our contact information below. Your feedback, questions, and suggestions are important to us as we strive to provide exceptional service to our digital marketing agency.</p>
         <ul>
             <li><img src={mail_icon} alt="" />contact@assiremmedia.com</li>
-            <li><img src={phone_icon} alt="" />+212 684848861</li>
+            <li><img src={phone_icon} alt="" />+33 0612783942</li>
         </ul>
         <h3>Find Us On <img src={find_icon} alt="" /></h3>
         <ul>
