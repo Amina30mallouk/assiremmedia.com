@@ -1,4 +1,4 @@
-name: Assiremmedia CI
+name: Assiremmedia CI/CD
 
 on:
   push:
@@ -11,6 +11,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout repository
@@ -33,3 +37,15 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t assiremmedia:production .
+
+      - name: Log in to GitHub Container Registry
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Tag Docker image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker tag assiremmedia:production ghcr.io/aminamallouk/assiremmedia:latest
+
+      - name: Push Docker image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker push ghcr.io/aminamallouk/assiremmedia:latest
