@@ -11,6 +11,7 @@ RUN npm run build
 
 # Stage 2: Serve the application with Nginx
 FROM nginx:alpine
+LABEL org.opencontainers.image.source="https://github.com/Amina30mallouk/assiremmedia.com"
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
