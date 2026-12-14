@@ -44,8 +44,8 @@ jobs:
 
       - name: Tag Docker image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: docker tag assiremmedia:production ghcr.io/aminamallouk/assiremmedia:latest
+        run: docker tag assiremmedia:production ghcr.io/amina30mallouk/assiremmedia:latest
 
       - name: Push Docker image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: docker push ghcr.io/aminamallouk/assiremmedia:latest
+        run: docker push ghcr.io/amina30mallouk/assiremmedia:latest
